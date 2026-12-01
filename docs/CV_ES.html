@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Lucas Virgillito Tarrazó</title>
+  <!-- Fuente editorial equivalente a STIX Two Text del original, con respaldo serif clásico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Configuración de página A4 para impresión / guardar como PDF */
+    @page {
+      size: A4 portrait;
+      margin: 18mm 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'STIX Two Text', Georgia, 'Times New Roman', serif;
+      color: #0e0e0e;
+      background-color: #f4f4f6;
+      line-height: 1.45;
+      font-size: 10.5pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hoja A4 centrada en pantalla */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto;
+      padding: 18mm 20mm;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Cabecera: datos a la izquierda y foto a la derecha */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .header-info {
+      margin-top: 10px;
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    .contact-info {
+      list-style: none;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    .contact-info a {
+      color: #1155cc;
+      text-decoration: underline;
+    }
+
+    /* Contenedor de la fotografía (formato carné rectangular; usa border-radius: 50% si la prefieres redonda) */
+    .header-photo {
+      width: 105px;
+      height: 140px;
+      flex-shrink: 0;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #f8f8f8;
+    }
+
+    .header-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Resumen / Perfil profesional */
+    .summary {
+      font-style: italic;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    /* Secciones principales */
+    section {
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #000000;
+      border-bottom: 1px solid #d0d0d0;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* Cada entrada de experiencia o formación */
+    .entry {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Fila superior alineada al 100%: izquierda (Empresa/Centro + Puesto/Título) y derecha (Ciudad + Fechas) */
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .entry-left {
+      flex: 1;
+    }
+
+    .entry-right {
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .organization {
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: #000000;
+    }
+
+    .role {
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    .location {
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    .date {
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    .description {
+      margin-top: 4px;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    /* Ajustes al imprimir o exportar a PDF desde el navegador (Ctrl+P / Cmd+P) */
+    @media print {
+      body {
+        background: none;
+      }
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ==================== CABECERA ==================== -->
+    <header>
+      <div class="header-info">
+        <h1>Lucas Virgillito Tarrazó</h1>
+        <ul class="contact-info">
+          <li>Valencia, España</li>
+          <li>14/09/2005</li>
+          <br />
+          <li><a href="mailto:virgillitolucas430@gmail.com">virgillitolucas430@gmail.com</a></li>
+          <!-- Sustituye el # por la URL real de tu portfolio -->
+          <li><a href="#" target="_blank" rel="noopener">Portfolio Web</a></li>
+        </ul>
+      </div>
+
+      <!-- Sustituye el valor de src por la ruta de tu imagen (ej: src="foto.jpg") -->
+      <div class="header-photo">
+        <img
+          src="./images/image1.png"
+          alt="Lucas Virgillito Tarrazó"
+        />
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== PERFIL ==================== -->
+      <section aria-label="Perfil">
+        <p class="summary">
+          Estudiante de Inteligencia Artificial en la Universitat Politècnica de València, con una sólida base técnica en ciencia de datos, IA, desarrollo web full-stack y redes. Trabajador, organizado y constante, cuento con una gran capacidad de razonamiento lógico y resolución de problemas. Soy una persona segura de sí misma con excelentes habilidades para el trabajo en equipo; me desenvuelvo muy bien en entornos colaborativos, aunque también destaco trabajando de forma independiente. Con muchas ganas de aplicar mis conocimientos técnicos y seguir creciendo en entornos reales de software e inteligencia artificial.
+        </p>
+      </section>
+
+      <!-- ==================== EXPERIENCIA ==================== -->
+      <section>
+        <h2>EXPERIENCIA</h2>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Optron</div>
+              <div class="role">Técnico de soporte informático</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">L'Olleria, España</div>
+              <div class="date">Marzo – Junio 2025</div>
+            </div>
+          </div>
+          <p class="description">
+            &nbsp;&nbsp;&nbsp;&nbsp;· Realización de prácticas de 4 meses para finalizar mi CFGS, adquiriendo experiencia práctica en &nbsp;&nbsp;&nbsp;&nbsp;informática, redes y programación.
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Two Trading</div>
+              <div class="role">Auxiliar de logística e inventario</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ontinyent, España</div>
+              <div class="date">Junio – Julio 2024</div>
+            </div>
+          </div>
+          <p class="description">
+            &nbsp;&nbsp;&nbsp;&nbsp;· Gestión eficiente de la organización de existencias y control preciso del inventario en una empresa &nbsp;&nbsp;&nbsp;&nbsp;logística.
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Electromorales</div>
+              <div class="role">Instalación y reparación de sistemas eléctricos y de telecomunicaciones</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ontinyent, España</div>
+              <div class="date">Marzo – Junio 2023</div>
+            </div>
+          </div>
+          <p class="description">
+            &nbsp;&nbsp;&nbsp;&nbsp;· Realización de prácticas de 4 meses para finalizar mi CFGM, adquiriendo experiencia práctica en la &nbsp;&nbsp;&nbsp;&nbsp;instalación y reparación de sistemas eléctricos y de telecomunicaciones en una pequeña empresa &nbsp;&nbsp;&nbsp;&nbsp;independiente.
+          </p>
+        </article>
+      </section>
+
+      <!-- ==================== FORMACIÓN ==================== -->
+      <section>
+        <h2>FORMACIÓN</h2>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Universitat Politècnica de València (UPV)</div>
+              <div class="role">&nbsp;&nbsp;&nbsp;&nbsp;· Grado en Inteligencia Artificial</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Alcoy, España</div>
+              <div class="date">2025 – 2029</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">CIPFP Misericordia</div>
+              <div class="role">&nbsp;&nbsp;&nbsp;&nbsp;· Técnico Superior en Sistemas de Telecomunicaciones e Informáticos</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Valencia, España</div>
+              <div class="date">2023 – 2025</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">IES Jaume I</div>
+              <div class="role">&nbsp;&nbsp;&nbsp;&nbsp;· Técnico en Instalaciones de Telecomunicaciones</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ontinyent, España</div>
+              <div class="date">2021 – 2023</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== HABILIDADES E IDIOMAS ==================== -->
+      <section>
+        <h2>HABILIDADES</h2>
+        <p class="description">
+          <strong>Programación y Web:</strong> Python, JavaScript, TypeScript, React, HTML, CSS, Tailwind<br />
+          <strong>Bases de Datos y Cloud:</strong> SQL, Oracle, AWS, Linux, Git, GitHub<br />
+          <strong>Redes y Hardware:</strong> TCP/IP, Telecomunicaciones<br />
+          <strong>Idiomas:</strong> Español (Nativo), Valenciano/Catalán (Nativo), Inglés (Intermedio)
+        </p>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Lucas Virgillito Tarrazó</title>
+  <!-- Fuente editorial equivalente a STIX Two Text del original, con respaldo serif clásico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Configuración de página A4 para impresión / guardar como PDF */
+    @page {
+      size: A4 portrait;
+      margin: 18mm 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'STIX Two Text', Georgia, 'Times New Roman', serif;
+      color: #0e0e0e;
+      background-color: #f4f4f6;
+      line-height: 1.45;
+      font-size: 10.5pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hoja A4 centrada en pantalla */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto;
+      padding: 18mm 20mm;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Cabecera: datos a la izquierda y foto a la derecha */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .header-info {
+      margin-top: 10px;
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    .contact-info {
+      list-style: none;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    .contact-info a {
+      color: #1155cc;
+      text-decoration: underline;
+    }
+
+    /* Contenedor de la fotografía (formato carné rectangular; usa border-radius: 50% si la prefieres redonda) */
+    .header-photo {
+      width: 105px;
+      height: 140px;
+      flex-shrink: 0;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #f8f8f8;
+    }
+
+    .header-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Resumen / Perfil profesional */
+    .summary {
+      font-style: italic;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    /* Secciones principales */
+    section {
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #000000;
+      border-bottom: 1px solid #d0d0d0;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* Cada entrada de experiencia o formación */
+    .entry {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Fila superior alineada al 100%: izquierda (Empresa/Centro + Puesto/Título) y derecha (Ciudad + Fechas) */
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .entry-left {
+      flex: 1;
+    }
+
+    .entry-right {
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .organization {
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: #000000;
+    }
+
+    .role {
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    .location {
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    .date {
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    .description {
+      margin-top: 4px;
+      font-size: 10.5pt;
+      color: #0e0e0e;
+    }
+
+    /* Ajustes al imprimir o exportar a PDF desde el navegador (Ctrl+P / Cmd+P) */
+    @media print {
+      body {
+        background: none;
+      }
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ==================== CABECERA ==================== -->
+    <header>
+      <div class="header-info">
+        <h1>Lucas Virgillito Tarrazó</h1>
+        <ul class="contact-info">
+          <li>Valencia, Spain</li>
+          <li>14/09/2005</li>
+
+          <li><a href="mailto:virgillitolucas430@gmail.com">virgillitolucas430@gmail.com</a></li>
+          <!-- Sustituye el # por la URL real de tu portfolio -->
+          <li><a href="#" target="_blank" rel="noopener">Web Portfolio</a></li>
+        </ul>
+      </div>
+
+      <!-- Sustituye el valor de src por la ruta de tu imagen (ej: src="foto.jpg") -->
+      <div class="header-photo">
+        <img
+          src="./images/image1.png"
+          alt="Lucas Virgillito Tarrazó"
+        />
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== PERFIL ==================== -->
+      <section aria-label="Profile">
+        <p class="summary">
+          Artificial Intelligence student at the Polytechnic University of Valencia, with a solid technical foundation in data science, AI, full-stack web development and networking. Hard-working, organised and determined, I possess strong logical reasoning and problem-solving skills. I am self-confident and have excellent teamwork skills; I thrive in collaborative environments, although I also excel when working independently. Eager to apply my technical knowledge and continue growing in real-world software and AI environments.
+        </p>
+      </section>
+
+      <!-- ==================== EXPERIENCIA ==================== -->
+      <section>
+        <h2>EXPERIENCE</h2>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Optron</div>
+              <div class="role">IT support technician</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ollería, Spain</div>
+              <div class="date">March – June 2025</div>
+            </div>
+          </div>
+          <p class="description">
+            &nbsp;&nbsp;&nbsp;&nbsp;· Completed a 4-month internship to finish my CFGS, gaining hands-on experience in IT, networking and &nbsp;&nbsp;&nbsp;&nbsp;programming.
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Two Trading</div>
+              <div class="role">Logistics and Inventory Assistant</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ontinyent, Spain</div>
+              <div class="date">June – July 2024</div>
+            </div>
+          </div>
+          <p class="description">
+            &nbsp;&nbsp;&nbsp;&nbsp;· Efficiently managed stock organization and ensured accurate inventory control in a logistics company
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Electromorales</div>
+              <div class="role">Installation and repair of telecommunications and electrical systems</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ontinyent, Spain</div>
+              <div class="date">March – June 2023</div>
+            </div>
+          </div>
+          <p class="description">
+            &nbsp;&nbsp;&nbsp;&nbsp;· Completed a 4-month internship to finish my CFGM, gaining hands-on experience in the installation and &nbsp;&nbsp;&nbsp;&nbsp;repair of telecommunications and electrical systems at a small, independent company.
+          </p>
+        </article>
+      </section>
+
+      <!-- ==================== FORMACIÓN ==================== -->
+      <section>
+        <h2>FORMATION</h2>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">Universitat Politècnica de València (UPV)</div>
+              <div class="role">&nbsp;&nbsp;&nbsp;&nbsp;· Bachelor's Degree in Artificial Intelligence</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Alcoy, Spain</div>
+              <div class="date">2025 – 2029</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">CIPFP Misericordia</div>
+              <div class="role">&nbsp;&nbsp;&nbsp;&nbsp;· Advanced Technician in Telecommunications and Computer Systems</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Valencia, Spain</div>
+              <div class="date">2023 – 2025</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-left">
+              <div class="organization">IES Jaume I</div>
+              <div class="role">&nbsp;&nbsp;&nbsp;&nbsp;· Telecommunications Installation Technician</div>
+            </div>
+            <div class="entry-right">
+              <div class="location">Ontinyent, Spain</div>
+              <div class="date">2021 – 2023</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== HABILIDADES E IDIOMAS ==================== -->
+      <section>
+        <h2>SKILLS</h2>
+        <p class="description">
+          <strong>Programming &amp; Web:</strong> Python, JavaScript, TypeScript, React, HTML, CSS, Tailwind<br />
+          <strong>Databases &amp; Cloud:</strong> SQL, Oracle, AWS, Linux, Git, GitHub<br />
+          <strong>Networking &amp; Hardware:</strong> TCP/IP, Telecommunications<br />
+          <strong>Languages:</strong> Spanish (Native), Valencian/Catalan (Native), English (Intermediate)
+        </p>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "UPV Get Ready",
+    "description": "A Streamlit web application that scrapes degree, faculty, and course data from the UPV website and uses a Google API to build a personalized academic plan for your chosen year.",
+    "tech": "Streamlit, Playwright, Pandas, Google API",
+    "language": "Python",
+    "links": {
+      "github": "https://github.com/lucasdt456/UPV-Get-Ready",
+      "live": "https://upv-get-ready-app.streamlit.app/"
+    },
+    "featured": true,
+    "order": 1
+  },
+  {
+    "name": "End-To-End flats price prediction in the Valencian Community",
+    "description": "In progress...",
+    "tech": "",
+    "language": "Python",
+    "links": {
+      "github": "",
+      "live": ""
+    },
+    "featured": true,
+    "order": 2
+  },
+  {
+    "name": "My Study Diary",
+    "description": "A personal study diary built with vanilla HTML, CSS, and JavaScript, developed 100% agentically with AI using OpenCode, integrating study methodologies and AI tools.",
+    "tech": "HTML, CSS, JS, OpenCode, Agents, Skills, MCPs, SDD",
+    "language": "JavaScript",
+    "links": {
+      "github": "https://github.com/lucasdt456/My-Study-Diary",
+      "live": "https://lucasdt456.github.io/My-Study-Diary/"
+    },
+    "featured": true,
+    "order": 3
+  },
+  {
+    "name": "Python Basics",
+    "description": "A collection of Python exercises and scripts exploring core programming fundamentals alongside various Python libraries.",
+    "tech": "Different Python Libraries",
+    "language": "Python",
+    "links": {
+      "github": "https://github.com/lucasdt456/Python-Basics",
+      "live": ""
+    },
+    "featured": true,
+    "order": 4
+  }
+]
