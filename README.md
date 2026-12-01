@@ -1,6 +1,6 @@
 # Minimal Portfolio
 
-A clean, minimal personal portfolio template built with vanilla HTML, CSS, and JavaScript.
+A clean, minimal personal portfolio built with vanilla HTML, CSS, and JavaScript.
 
 ## Preview
 
