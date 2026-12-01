@@ -69,6 +69,7 @@
       </button>
 
       <ul class="nav__list">
+        <li><a href="#technologies" data-i18n="nav.technologies">Technologies</a></li>
         <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
         <li><a href="#education" data-i18n="nav.education">Education</a></li>
         <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
@@ -120,10 +121,11 @@
           <img src="images/avatar/avatar-lucas-dark.png" alt="Lucas Virgillito Tarrazó" class="hero__avatar hero__avatar--dark" loading="eager" fetchpriority="high">
         </div>
       </div>
+    </section>
 
-      <div class="hero__companies">
-        <p class="hero__companies-label" data-i18n="tech.label">Technologies</p>
-        <div class="tech-groups">
+    <section id="technologies" class="section" aria-labelledby="technologies-heading">
+      <h2 id="technologies-heading" class="section__title" data-i18n="tech.label">Technologies</h2>
+      <div class="tech-groups">
           <div class="tech-group">
             <h3 class="tech-group__title" data-i18n="tech.group.ds">Data Science &amp; AI</h3>
             <div class="tech-group__items">
@@ -296,7 +298,6 @@
           </div>
 
         </div>
-      </div>
     </section>
 
     <section id="experience" class="section" aria-labelledby="experience-heading">
@@ -650,6 +651,38 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
           <span class="social-link__label" data-i18n="connect.certs">LinkedIn Certifications</span>
         </a>
+      </div>
+
+      <div class="contact-card">
+        <h3 class="contact-card__title" data-i18n="contact.title">Send me a message</h3>
+        <!-- Sustituye YOUR_WEB3FORMS_ACCESS_KEY por tu Access Key gratuita de https://web3forms.com/ -->
+        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="988300f3-d0d6-4c1a-9fdc-69014e8f4546">
+          <input type="hidden" name="subject" value="New message from Web Portfolio">
+          <input type="hidden" name="from_name" value="Lucas Portfolio">
+          <input type="checkbox" name="botcheck" class="contact-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="contact-name" class="contact-form__label" data-i18n="contact.nameLabel">Name</label>
+              <input id="contact-name" name="name" type="text" class="contact-form__input" placeholder="Your name" data-i18n-placeholder="contact.namePlaceholder" required minlength="2" autocomplete="name">
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-email" class="contact-form__label" data-i18n="contact.emailLabel">Email</label>
+              <input id="contact-email" name="email" type="email" class="contact-form__input" placeholder="you@example.com" data-i18n-placeholder="contact.emailPlaceholder" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-message" class="contact-form__label" data-i18n="contact.messageLabel">Message</label>
+            <textarea id="contact-message" name="message" rows="4" class="contact-form__input contact-form__textarea" placeholder="Write your message here..." data-i18n-placeholder="contact.messagePlaceholder" required minlength="10"></textarea>
+          </div>
+
+          <div class="contact-form__actions">
+            <button type="submit" class="contact-form__submit" data-i18n="contact.submit">Send message</button>
+            <p id="contact-status" class="contact-form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>

@@ -145,6 +145,17 @@
       if (val !== null) el.setAttribute('href', val);
     });
 
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var val = t(el.dataset.i18nPlaceholder, lang);
+      if (val !== null) el.setAttribute('placeholder', val);
+    });
+
+    var statusEl = document.getElementById('contact-status');
+    if (statusEl && statusEl.dataset.statusKey) {
+      var statusVal = t(statusEl.dataset.statusKey, lang);
+      if (statusVal !== null) statusEl.textContent = statusVal;
+    }
+
     var langBtn = document.querySelector('.lang-toggle');
     if (langBtn) {
       var labelEl = langBtn.querySelector('.lang-toggle__label');
@@ -323,10 +334,96 @@
     updateControls();
   }
 
+  // Contact form (Web3Forms)
+  function initContactForm() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+
+    var statusEl = document.getElementById('contact-status');
+    var submitBtn = form.querySelector('.contact-form__submit');
+    var emailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    function setStatus(key, type) {
+      if (!statusEl) return;
+      statusEl.dataset.statusKey = key || '';
+      statusEl.textContent = key ? (t(key) || '') : '';
+      statusEl.classList.remove('is-success', 'is-error');
+      if (type) statusEl.classList.add(type);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var botcheck = form.querySelector('input[name="botcheck"]');
+      if (botcheck && botcheck.checked) {
+        return;
+      }
+
+      var name = (form.elements.name.value || '').trim();
+      var email = (form.elements.email.value || '').trim();
+      var message = (form.elements.message.value || '').trim();
+      var accessKey = (form.elements.access_key.value || '').trim();
+
+      if (name.length < 2) {
+        setStatus('contact.errName', 'is-error');
+        form.elements.name.focus();
+        return;
+      }
+      if (!emailRe.test(email)) {
+        setStatus('contact.errEmail', 'is-error');
+        form.elements.email.focus();
+        return;
+      }
+      if (message.length < 10) {
+        setStatus('contact.errMessage', 'is-error');
+        form.elements.message.focus();
+        return;
+      }
+      if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        setStatus('contact.errKey', 'is-error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = t('contact.sending') || 'Sending...';
+      setStatus('', '');
+
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: form.elements.subject.value,
+          from_name: form.elements.from_name.value,
+          name: name,
+          email: email,
+          message: message
+        })
+      })
+      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (result) {
+        if (result.ok && result.data && result.data.success) {
+          setStatus('contact.success', 'is-success');
+          form.reset();
+        } else {
+          setStatus('contact.errNetwork', 'is-error');
+        }
+      })
+      .catch(function () {
+        setStatus('contact.errNetwork', 'is-error');
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('contact.submit') || 'Send message';
+      });
+    });
+  }
+
   // Initialize
   initLanguageToggle();
   loadProjects();
   initCertCarousel();
+  initContactForm();
 
   // Active nav highlighting via IntersectionObserver
   var sections = document.querySelectorAll('section[id]');

@@ -3,6 +3,7 @@
  */
 window.PORTFOLIO_I18N = {
   en: {
+    'nav.technologies': 'Technologies',
     'nav.experience': 'Experience',
     'nav.education': 'Education',
     'nav.projects': 'Projects',
@@ -66,6 +67,22 @@ window.PORTFOLIO_I18N = {
     'section.connect': 'Find Me Online',
     'connect.certs': 'LinkedIn Certifications',
 
+    'contact.title': 'Send me a message',
+    'contact.nameLabel': 'Name',
+    'contact.namePlaceholder': 'Your name',
+    'contact.emailLabel': 'Email',
+    'contact.emailPlaceholder': 'you@example.com',
+    'contact.messageLabel': 'Message',
+    'contact.messagePlaceholder': 'Write your message here...',
+    'contact.submit': 'Send message',
+    'contact.sending': 'Sending...',
+    'contact.errName': 'Please enter your name (at least 2 characters).',
+    'contact.errEmail': 'Please enter a valid email address.',
+    'contact.errMessage': 'Please write a message (at least 10 characters).',
+    'contact.errKey': 'Form not configured yet: add your Web3Forms access_key in index.html.',
+    'contact.errNetwork': 'Could not send the message. Please try again or email me directly.',
+    'contact.success': 'Message sent! Thanks you for getting in touch, I will get back soon.',
+
     'ui.emailMe': 'Email me',
     'ui.copyEmail': 'Copy email',
     'ui.emailCopied': 'Copied!',
@@ -75,6 +92,7 @@ window.PORTFOLIO_I18N = {
     'ui.toggleTheme': 'Toggle dark mode'
   },
   es: {
+    'nav.technologies': 'Tecnologías',
     'nav.experience': 'Experiencia',
     'nav.education': 'Educación',
     'nav.projects': 'Proyectos',
@@ -137,6 +155,22 @@ window.PORTFOLIO_I18N = {
 
     'section.connect': 'Encuéntrame online',
     'connect.certs': 'Certificaciones en LinkedIn',
+
+    'contact.title': 'Envíame un mensaje',
+    'contact.nameLabel': 'Nombre',
+    'contact.namePlaceholder': 'Tu nombre',
+    'contact.emailLabel': 'Correo electrónico',
+    'contact.emailPlaceholder': 'tu@ejemplo.com',
+    'contact.messageLabel': 'Mensaje',
+    'contact.messagePlaceholder': 'Escribe tu mensaje aquí...',
+    'contact.submit': 'Enviar mensaje',
+    'contact.sending': 'Enviando...',
+    'contact.errName': 'Por favor, introduce tu nombre (al menos 2 caracteres).',
+    'contact.errEmail': 'Por favor, introduce un correo electrónico válido.',
+    'contact.errMessage': 'Por favor, escribe un mensaje (al menos 10 caracteres).',
+    'contact.errKey': 'Formulario aún sin configurar: añade tu access_key de Web3Forms en index.html.',
+    'contact.errNetwork': 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo.',
+    'contact.success': '¡Mensaje enviado! Gracias por contactarme, te responderé pronto.',
 
     'ui.emailMe': 'Envíame un correo',
     'ui.copyEmail': 'Copiar correo',
