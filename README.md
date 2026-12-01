@@ -1,4 +1,4 @@
-# Minimal Portfolio Template
+# Minimal Portfolio
 
 A clean, minimal personal portfolio template built with vanilla HTML, CSS, and JavaScript.
 
@@ -53,4 +53,4 @@ A clean, minimal personal portfolio template built with vanilla HTML, CSS, and J
 ## License
 
 MIT
-# Web-Portfolio
+
