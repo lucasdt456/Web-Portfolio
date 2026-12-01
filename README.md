@@ -4,7 +4,7 @@ A clean, minimal personal portfolio template built with vanilla HTML, CSS, and J
 
 ## Preview
 
-[Live Demo](https://lucasdt456.github.io/)
+[Live Demo](https://lucasdt456.github.io/Web-Portfolio/)
 
 ## Features
 
