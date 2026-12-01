@@ -19,6 +19,7 @@ A clean, minimal personal portfolio built with vanilla HTML, CSS, and JavaScript
 - Mobile-responsive with slide-out nav
 - SEO optimized with Open Graph and JSON-LD structured data
 - Accessible — skip link, ARIA labels, reduced motion support
+- URL personalization via `URLSearchParams` (`?lang=es|en`, `?theme=dark|light`, `?focus=ai|web|all`, `?visitor=Name`, `?section=id`) — easily automated for CVs, LinkedIn, or application trackers (Google Sheets, Excel, Notion, Obsidian...)
 
 ## Structure
 
