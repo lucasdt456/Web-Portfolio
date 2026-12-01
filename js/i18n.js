@@ -89,7 +89,22 @@ window.PORTFOLIO_I18N = {
     'ui.viewAllLinkedIn': 'View all on LinkedIn',
     'ui.langLabel': 'ES',
     'ui.langTooltip': 'Cambiar a español',
-    'ui.toggleTheme': 'Toggle dark mode'
+    'ui.toggleTheme': 'Toggle dark mode',
+
+    'qa.title': 'Quick Q&A',
+    'qa.open': 'Open quick assistant',
+    'qa.close': 'Close assistant',
+    'qa.welcome': "Hi, I'm L-Bot. Pick a quick question to learn more about me.",
+    'qa.chip.profile': 'Profile & Studies',
+    'qa.chip.stack': 'Tech Stack',
+    'qa.chip.projects': 'Featured Project',
+    'qa.chip.availability': 'Availability',
+    'qa.chip.contact': 'Contact me',
+    'qa.answer.profile': "My name is Lucas Virgillito Tarrazó and I'm currently studying a Bachelor's Degree in Artificial Intelligence at UPV. Previously, I studied Telecommunications and Computer Systems (CFGS & CFGM). I'm passionate about technology and computer science.",
+    'qa.answer.stack': "I work mainly with Python, as it's the most widely used language in AI. I also have knowledge of web development and databases, and I've worked with various AI agents and cloud services.",
+    'qa.answer.projects': 'My featured project is "UPV Get Ready", a web scraper with an intuitive interface to plan any UPV academic year. I also have an in-progress project predicting flat prices in the Valencian Community. If you want to see more of my projects, check out my GitHub profile where you’ll find them all ;).',
+    'qa.answer.availability': "I'm currently studying AI at UPV and I'm looking for job opportunities, collaborative tech and AI projects, or freelance work. Feel free to reach out!",
+    'qa.answer.contact': 'You can email me at virgillitolucas430@gmail.com or use the contact form below. Taking you there now!'
   },
   es: {
     'nav.technologies': 'Tecnologías',
@@ -178,6 +193,21 @@ window.PORTFOLIO_I18N = {
     'ui.viewAllLinkedIn': 'Ver todas en LinkedIn',
     'ui.langLabel': 'EN',
     'ui.langTooltip': 'Switch to English',
-    'ui.toggleTheme': 'Cambiar tema claro/oscuro'
+    'ui.toggleTheme': 'Cambiar tema claro/oscuro',
+
+    'qa.title': 'Preguntas rápidas',
+    'qa.open': 'Abrir asistente rápido',
+    'qa.close': 'Cerrar asistente',
+    'qa.welcome': 'Hola, soy L-Bot. Elige una pregunta rápida para saber más a cerca de mí.',
+    'qa.chip.profile': 'Perfil y estudios',
+    'qa.chip.stack': 'Stack técnico',
+    'qa.chip.projects': 'Proyecto Destacado',
+    'qa.chip.availability': 'Disponibilidad',
+    'qa.chip.contact': 'Contactar',
+    'qa.answer.profile': 'Me llamo Lucas Virgillito Tarrazó y actualmente estoy estudiando el Grado en Inteligencia Artificial en la UPV. Anteriormente estudié Sistemas de Telecomunicaciones e Informáticos (CFGS y CFGM). Y me apasiona la tecnología y la informática.',
+    'qa.answer.stack': 'Trabajo principalmente con Python, ya que es lenguaje más utilizado en el ámbito de la IA. También tengo conocimiento de desarrollo web y bases de datos. Además, he trabajado con diversos agentes de IA y servicios en la nube.',
+    'qa.answer.projects': 'Mi proyecto más destacado es: «UPV Get Ready», un web scraper con una interfaz intuitiva para planificar cualquier curso de la UPV. También tengo un proyecto en curso de predicción de precios de pisos en la Comunidad Valenciana. Si quieres saber más sobre mis proyectos, échale un vistazo a mi perfil de GitHub, donde los encontrarás todos ;).',
+    'qa.answer.availability': 'Actualmente curso el Grado en IA en la UPV y estoy en busca de trabajo, proyectos colaborativos de tecnología e IA o trabajos freelance. ¡Escríbeme sin compromiso!',
+    'qa.answer.contact': 'Puedes escribirme a virgillitolucas430@gmail.com o usar el formulario de contacto. ¡Te llevo allí ahora mismo!'
   }
 };

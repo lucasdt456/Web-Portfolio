@@ -28,7 +28,7 @@
   // Load and render projects section
   function loadProjects() {
     var projectsGrid = document.getElementById('projects-grid');
-    if (!projectsGrid) return;
+    if (!projectsGrid || window.location.protocol === 'file:') return;
 
     fetch('data/projects.json')
       .then(function(response) {
@@ -419,11 +419,114 @@
     });
   }
 
+  // Quick Q&A floating assistant
+  function initQaWidget() {
+    var fab = document.getElementById('qa-fab');
+    var panel = document.getElementById('qa-panel');
+    var closeBtn = document.getElementById('qa-close');
+    var messagesEl = document.getElementById('qa-messages');
+    var chips = document.querySelectorAll('.qa-chip');
+    if (!fab || !panel) return;
+
+    function setOpen(open) {
+      if (open) {
+        panel.hidden = false;
+        requestAnimationFrame(function () { panel.classList.add('is-open'); });
+      } else {
+        panel.classList.remove('is-open');
+        setTimeout(function () {
+          if (!panel.classList.contains('is-open')) panel.hidden = true;
+        }, 180);
+      }
+      fab.setAttribute('aria-expanded', String(open));
+    }
+
+    function appendMessage(i18nKey, role) {
+      if (!messagesEl) return null;
+      var msg = document.createElement('div');
+      msg.className = 'qa-msg qa-msg--' + role;
+      msg.setAttribute('data-i18n', i18nKey);
+      msg.textContent = t(i18nKey) || '';
+      messagesEl.appendChild(msg);
+      return msg;
+    }
+
+    function scrollQuestionToTop(userMsg, botMsg) {
+      if (!messagesEl || !userMsg || !botMsg) return;
+      var oldSpacer = messagesEl.querySelector('.qa-spacer');
+      if (oldSpacer) oldSpacer.remove();
+
+      var topMargin = 12;
+      var turnHeight = (botMsg.offsetTop + botMsg.offsetHeight) - userMsg.offsetTop;
+      var needed = (messagesEl.clientHeight - topMargin) - turnHeight;
+      if (needed > 0) {
+        var spacer = document.createElement('div');
+        spacer.className = 'qa-spacer';
+        spacer.style.height = needed + 'px';
+        messagesEl.appendChild(spacer);
+      }
+
+      messagesEl.scrollTo({
+        top: Math.max(0, userMsg.offsetTop - topMargin),
+        behavior: 'smooth'
+      });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var qaKey = chip.dataset.qa;
+        if (!qaKey) return;
+
+        var userMsg = appendMessage('qa.chip.' + qaKey, 'user');
+        var botMsg = appendMessage('qa.answer.' + qaKey, 'bot');
+        scrollQuestionToTop(userMsg, botMsg);
+
+        if (qaKey === 'contact') {
+          var form = document.getElementById('contact-form');
+          var nameInput = document.getElementById('contact-name');
+          if (form) {
+            setTimeout(function () {
+              if (window.innerWidth <= 600) setOpen(false);
+              form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              if (nameInput) nameInput.focus({ preventScroll: true });
+            }, 350);
+          }
+        }
+      });
+    });
+
+    fab.addEventListener('click', function () {
+      var isOpen = fab.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { setOpen(false); });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (
+        fab.getAttribute('aria-expanded') === 'true' &&
+        !panel.contains(e.target) &&
+        !fab.contains(e.target)
+      ) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && fab.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+      }
+    });
+  }
+
   // Initialize
   initLanguageToggle();
   loadProjects();
   initCertCarousel();
   initContactForm();
+  initQaWidget();
 
   // Active nav highlighting via IntersectionObserver
   var sections = document.querySelectorAll('section[id]');

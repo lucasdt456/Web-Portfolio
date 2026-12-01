@@ -691,6 +691,35 @@
     <p>© <span id="year"></span> Lucas Virgillito Tarrazó</p>
   </footer>
 
+  <!-- Quick Q&A floating assistant -->
+  <button type="button" id="qa-fab" class="qa-fab" aria-label="Open quick assistant" title="L-Bot" data-i18n-aria="qa.open" aria-expanded="false" aria-controls="qa-panel">
+    <img src="icons/Anima Bot.svg" alt="" aria-hidden="true">
+  </button>
+
+  <aside id="qa-panel" class="qa-panel" aria-label="Quick Q&A" data-i18n-aria="qa.title" hidden>
+    <div class="qa-panel__header">
+      <div class="qa-panel__identity">
+        <span class="qa-panel__dot" aria-hidden="true"></span>
+        <h3 class="qa-panel__title" data-i18n="qa.title">Quick Q&amp;A</h3>
+      </div>
+      <button type="button" id="qa-close" class="qa-panel__close" aria-label="Close assistant" data-i18n-aria="qa.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="qa-panel__messages" id="qa-messages">
+      <div class="qa-msg qa-msg--bot" data-i18n="qa.welcome">Hi, I'm L-Bot. Pick a quick question to learn more about me.</div>
+    </div>
+
+    <div class="qa-panel__chips" id="qa-chips">
+      <button type="button" class="qa-chip" data-qa="profile" data-i18n="qa.chip.profile">Profile &amp; Studies</button>
+      <button type="button" class="qa-chip" data-qa="stack" data-i18n="qa.chip.stack">Tech Stack</button>
+      <button type="button" class="qa-chip" data-qa="projects" data-i18n="qa.chip.projects">Featured Project</button>
+      <button type="button" class="qa-chip" data-qa="availability" data-i18n="qa.chip.availability">Availability</button>
+      <button type="button" class="qa-chip" data-qa="contact" data-i18n="qa.chip.contact">Contact me</button>
+    </div>
+  </aside>
+
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
