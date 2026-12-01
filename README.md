@@ -38,7 +38,8 @@ A clean, minimal personal portfolio built with vanilla HTML, CSS, and JavaScript
 │   ├── CV_EN.pdf
 │   └── CV_ES.pdf
 ├── icons/
-│   └── sprite.svg
+│   ├── sprite.svg
+│   └── l-bot.svg
 └── images/
     ├── avatar/
     └── certifications/
