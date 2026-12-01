@@ -1933,3 +1933,40 @@ html[data-theme="dark"] .qa-fab:hover {
 
   }
 }
+
+/* URL Personalization: Project Focus Filters */
+.projects-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.projects-filter {
+  appearance: none;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.projects-filter:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.projects-filter.is-active {
+  background: var(--color-accent-solid);
+  color: #ffffff;
+  border-color: var(--color-accent-solid);
+}
+
+.project-card[hidden] {
+  display: none;
+}

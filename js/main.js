@@ -52,9 +52,10 @@
 
           var descKey = project.order ? ' data-i18n="proj.' + project.order + '.desc"' : '';
           var techKey = project.order === 4 ? ' data-i18n="proj.4.tech"' : '';
+          var tags = Array.isArray(project.tags) ? project.tags.join(',') : '';
 
           return `
-            <article class="project-card">
+            <article class="project-card" data-tags="${tags}">
               <div class="project-card__header">
                 <h3 class="project-card__name">${project.name}</h3>
                 <div class="project-card__links">
@@ -70,6 +71,7 @@
           `;
         }).join('');
         applyTranslations(getCurrentLang());
+        applyProjectFilter(getActiveFocus());
       })
       .catch(function(error) {
         console.error('Error loading projects:', error);
@@ -79,9 +81,31 @@
       });
   }
 
+  // URL parameter helpers
+  function getUrlParam(key) {
+    return new URLSearchParams(window.location.search).get(key);
+  }
+
+  function syncUrlParam(key, value, onlyIfPresent) {
+    try {
+      var url = new URL(window.location.href);
+      if (onlyIfPresent && !url.searchParams.has(key)) return;
+      if (value === null || value === '') {
+        url.searchParams.delete(key);
+      } else {
+        url.searchParams.set(key, value);
+      }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {
+      // Ignore if history API is restricted
+    }
+  }
+
   // Theme toggle
   var themeToggle = document.querySelector('.theme-toggle');
   function getPreferredTheme() {
+    var paramTheme = getUrlParam('theme');
+    if (paramTheme === 'dark' || paramTheme === 'light') return paramTheme;
     var stored = localStorage.getItem('theme');
     if (stored) return stored;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -94,7 +118,9 @@
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
       var current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+      var next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      syncUrlParam('theme', next, true);
       // Trigger spin animation
       themeToggle.classList.add('theme-toggle--spin');
       setTimeout(function () { themeToggle.classList.remove('theme-toggle--spin'); }, 400);
@@ -103,6 +129,11 @@
 
   // Internationalization (EN / ES)
   function getCurrentLang() {
+    var paramLang = getUrlParam('lang');
+    if (paramLang === 'es' || paramLang === 'en') {
+      localStorage.setItem('lang', paramLang);
+      return paramLang;
+    }
     var stored = localStorage.getItem('lang');
     return stored === 'es' ? 'es' : 'en';
   }
@@ -167,6 +198,8 @@
         langBtn.setAttribute('title', tip);
       }
     }
+
+    applyVisitorGreeting(lang);
   }
 
   function initLanguageToggle() {
@@ -177,8 +210,77 @@
       langBtn.addEventListener('click', function () {
         var next = getCurrentLang() === 'es' ? 'en' : 'es';
         localStorage.setItem('lang', next);
+        syncUrlParam('lang', next, true);
         applyTranslations(next);
+        applyVisitorGreeting(next);
       });
+    }
+  }
+
+  // URL Personalization: visitor greeting, project focus filter, and section jump
+  var activeFocus = 'all';
+  var allowedFocuses = ['all', 'ai', 'data', 'web', 'python'];
+
+  function getActiveFocus() {
+    var paramFocus = (getUrlParam('focus') || '').trim().toLowerCase();
+    return allowedFocuses.indexOf(paramFocus) !== -1 ? paramFocus : activeFocus;
+  }
+
+  function applyProjectFilter(focus) {
+    activeFocus = allowedFocuses.indexOf(focus) !== -1 ? focus : 'all';
+    var cards = document.querySelectorAll('#projects-grid .project-card');
+    cards.forEach(function (card) {
+      if (activeFocus === 'all') {
+        card.hidden = false;
+        return;
+      }
+      var tags = (card.getAttribute('data-tags') || '').split(',').map(function (s) { return s.trim(); });
+      var match = tags.indexOf(activeFocus) !== -1 || (activeFocus === 'ai' && tags.indexOf('data') !== -1);
+      card.hidden = !match;
+    });
+
+    var buttons = document.querySelectorAll('.projects-filter');
+    buttons.forEach(function (btn) {
+      var btnFocus = btn.getAttribute('data-focus');
+      var isSelected = btnFocus === activeFocus || (activeFocus === 'data' && btnFocus === 'ai');
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+  }
+
+  function applyVisitorGreeting(lang) {
+    var rawName = getUrlParam('visitor') || getUrlParam('name');
+    if (!rawName) return;
+    var cleanName = rawName.trim().slice(0, 40);
+    if (!cleanName) return;
+    var greetingEl = document.querySelector('.hero__greeting');
+    if (!greetingEl) return;
+    var template = t('hero.greetingVisitor', lang || getCurrentLang()) || 'Hello {name}, my name is';
+    greetingEl.textContent = template.replace('{name}', cleanName);
+  }
+
+  function initUrlPersonalization() {
+    applyVisitorGreeting(getCurrentLang());
+
+    var initialFocus = getActiveFocus();
+    applyProjectFilter(initialFocus);
+
+    document.querySelectorAll('.projects-filter').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var focus = btn.getAttribute('data-focus') || 'all';
+        applyProjectFilter(focus);
+        syncUrlParam('focus', focus === 'all' ? null : focus, false);
+      });
+    });
+
+    var targetSection = (getUrlParam('section') || '').trim();
+    if (targetSection) {
+      var sectionEl = document.getElementById(targetSection);
+      if (sectionEl) {
+        setTimeout(function () {
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }
     }
   }
 
@@ -555,6 +657,7 @@
   // Initialize
   initLanguageToggle();
   loadProjects();
+  initUrlPersonalization();
   initCertCarousel();
   initContactForm();
   initQaWidget();

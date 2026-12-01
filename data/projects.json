@@ -4,6 +4,7 @@
     "description": "A Streamlit web application that scrapes degree, faculty, and course data from the UPV website and uses a Google API to build a personalized academic plan for your chosen year.",
     "tech": "Streamlit, Playwright, Pandas, Google API",
     "language": "Python",
+    "tags": ["ai", "data", "web", "python"],
     "links": {
       "github": "https://github.com/lucasdt456/UPV-Get-Ready",
       "live": "https://upv-get-ready-app.streamlit.app/"
@@ -16,6 +17,7 @@
     "description": "In progress...",
     "tech": "",
     "language": "Python",
+    "tags": ["ai", "data", "python"],
     "links": {
       "github": "",
       "live": ""
@@ -28,6 +30,7 @@
     "description": "A personal study diary built with vanilla HTML, CSS, and JavaScript, developed 100% agentically with AI using OpenCode, integrating study methodologies and AI tools.",
     "tech": "HTML, CSS, JS, OpenCode, Agents, Skills, MCPs, SDD",
     "language": "JavaScript",
+    "tags": ["web", "ai"],
     "links": {
       "github": "https://github.com/lucasdt456/My-Study-Diary",
       "live": "https://lucasdt456.github.io/My-Study-Diary/"
@@ -40,6 +43,7 @@
     "description": "A collection of Python exercises and scripts exploring core programming fundamentals alongside various Python libraries.",
     "tech": "Different Python Libraries",
     "language": "Python",
+    "tags": ["ai", "data", "python"],
     "links": {
       "github": "https://github.com/lucasdt456/Python-Basics",
       "live": ""

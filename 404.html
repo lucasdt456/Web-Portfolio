@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, follow">
   <link rel="stylesheet" href="/Web-Portfolio/css/styles.css">
   <script>
-    (function () { var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t) })();
+    (function () { var p = new URLSearchParams(window.location.search).get('theme'); var t = (p === 'dark' || p === 'light') ? p : (localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')); document.documentElement.setAttribute('data-theme', t); })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

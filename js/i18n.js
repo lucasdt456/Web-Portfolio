@@ -11,6 +11,7 @@ window.PORTFOLIO_I18N = {
     'nav.connect': 'Find Me Online',
 
     'hero.greeting': 'Hello, My name is',
+    'hero.greetingVisitor': 'Hello {name}, my name is',
     'hero.subtitle': "I'm an Artificial Intelligence student at the Polytechnic University of Valencia. I'm passionate about programming, computer science and AI. I'm always learning.",
     'hero.resume': 'Resume',
     'hero.resumeHref': 'docs/CV_EN.pdf',
@@ -45,6 +46,10 @@ window.PORTFOLIO_I18N = {
     'edu.3.desc': 'Telecommunications Technology/Technician',
 
     'section.projects': 'Projects',
+    'projects.filterAria': 'Filter projects by focus',
+    'projects.filter.all': 'All',
+    'projects.filter.ai': 'AI & Data',
+    'projects.filter.web': 'Web & Tools',
     'proj.1.desc': 'A Streamlit web application that scrapes degree, faculty, and course data from the UPV website and uses a Google API to build a personalized academic plan for your chosen year.',
     'proj.2.desc': 'In progress...',
     'proj.3.desc': 'A personal study diary built with vanilla HTML, CSS, and JavaScript, developed 100% agentically with AI using OpenCode, integrating study methodologies and AI tools.',
@@ -115,6 +120,7 @@ window.PORTFOLIO_I18N = {
     'nav.connect': 'Encuéntrame Online',
 
     'hero.greeting': 'Hola, me llamo',
+    'hero.greetingVisitor': 'Hola {name}, me llamo',
     'hero.subtitle': 'Soy un estudiante de Inteligencia Artificial de la Universitat Politècnica de València. Me apasiona la programación, la informática y la IA. Siempre estoy en constante aprendizaje.',
     'hero.resume': 'Currículum',
     'hero.resumeHref': 'docs/CV_ES.pdf',
@@ -149,6 +155,10 @@ window.PORTFOLIO_I18N = {
     'edu.3.desc': 'Tecnología / Técnico en Telecomunicaciones',
 
     'section.projects': 'Proyectos',
+    'projects.filterAria': 'Filtrar proyectos por enfoque',
+    'projects.filter.all': 'Todos',
+    'projects.filter.ai': 'IA y Datos',
+    'projects.filter.web': 'Web y Herramientas',
     'proj.1.desc': 'Aplicación web en Streamlit que recopila datos de centros, grados y asignaturas de la web de la UPV y utiliza una API de Google para crear una planificación académica personalizada para el año elegido.',
     'proj.2.desc': 'En progreso...',
     'proj.3.desc': 'Diario de estudio personal creado con HTML, CSS y JavaScript puro, desarrollado de forma 100 % agéntica con IA usando OpenCode, integrando metodologías de estudio y herramientas de IA.',

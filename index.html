@@ -25,7 +25,7 @@
 
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    (function () { var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t) })();
+    (function () { var p = new URLSearchParams(window.location.search).get('theme'); var t = (p === 'dark' || p === 'light') ? p : (localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')); document.documentElement.setAttribute('data-theme', t); })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,8 +370,14 @@
     <section id="projects" class="section section--projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading" class="section__title" data-i18n="section.projects">Projects</h2>
 
+      <div class="projects-filters" role="group" aria-label="Filter projects by focus" data-i18n-aria="projects.filterAria">
+        <button type="button" class="projects-filter is-active" data-focus="all" aria-pressed="true" data-i18n="projects.filter.all">All</button>
+        <button type="button" class="projects-filter" data-focus="ai" aria-pressed="false" data-i18n="projects.filter.ai">AI &amp; Data</button>
+        <button type="button" class="projects-filter" data-focus="web" aria-pressed="false" data-i18n="projects.filter.web">Web &amp; Tools</button>
+      </div>
+
       <div class="projects-grid" id="projects-grid">
-        <article class="project-card">
+        <article class="project-card" data-tags="ai,data,web,python">
           <div class="project-card__header">
             <h3 class="project-card__name">UPV Get Ready</h3>
             <div class="project-card__links">
@@ -390,7 +396,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-tags="ai,data,python">
           <div class="project-card__header">
             <h3 class="project-card__name">End-To-End flats price prediction in the Valencian Community</h3>
             <div class="project-card__links"></div>
@@ -401,7 +407,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-tags="web,ai">
           <div class="project-card__header">
             <h3 class="project-card__name">My Study Diary</h3>
             <div class="project-card__links">
@@ -420,7 +426,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-tags="ai,data,python">
           <div class="project-card__header">
             <h3 class="project-card__name">Python Basics</h3>
             <div class="project-card__links">
