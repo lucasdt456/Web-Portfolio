@@ -200,15 +200,46 @@
     });
   });
 
-  // Certifications carousel + image fallback handling
+  // Certifications carousel + template rendering + image fallback handling
   function initCertCarousel() {
     var carousel = document.getElementById('cert-carousel');
     if (!carousel) return;
 
     var track = document.getElementById('cert-track');
+    var template = document.getElementById('cert-card-template');
     var dotsContainer = document.getElementById('cert-dots');
     var prevBtn = document.querySelector('.cert-carousel__btn--prev');
     var nextBtn = document.querySelector('.cert-carousel__btn--next');
+
+    if (template && Array.isArray(window.PORTFOLIO_CERTIFICATIONS)) {
+      var fragment = document.createDocumentFragment();
+      window.PORTFOLIO_CERTIFICATIONS.forEach(function (cert) {
+        var clone = template.content.cloneNode(true);
+        var link = clone.querySelector('.cert-card__link');
+        var img = clone.querySelector('.cert-card__img');
+        var placeholderName = clone.querySelector('.cert-card__placeholder-name');
+        var title = clone.querySelector('.cert-card__title');
+        var issuer = clone.querySelector('.cert-card__issuer');
+
+        if (link) link.href = cert.url || '#';
+        if (img) {
+          img.src = cert.image;
+          img.alt = cert.alt || cert.title;
+        }
+        if (placeholderName) placeholderName.textContent = cert.image.split('/').pop();
+        if (title) {
+          title.setAttribute('data-i18n', cert.titleKey);
+          title.textContent = cert.title;
+        }
+        if (issuer) issuer.textContent = cert.issuer;
+
+        fragment.appendChild(clone);
+      });
+      track.innerHTML = '';
+      track.appendChild(fragment);
+      applyTranslations(getCurrentLang());
+    }
+
     var cards = Array.prototype.slice.call(track.querySelectorAll('.cert-card'));
 
     // Show clean placeholder when image file is not added yet

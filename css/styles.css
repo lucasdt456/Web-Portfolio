@@ -7,8 +7,9 @@
   --color-bg-subtle: #fafafa;
   --color-text: #1a1a1a;
   --color-text-muted: #6b7280;
-  --color-accent: #9468ce; 
-  --color-accent-hover: #823bdf;
+  --color-accent: #7c4dbd;
+  --color-accent-hover: #6d3fb0;
+  --color-accent-solid: #7c4dbd;
   --color-border: #e5e7eb;
 
   --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -38,8 +39,9 @@ html[data-theme="dark"] {
   --color-bg-subtle: #1a1a1a;
   --color-text: #e5e5e5;
   --color-text-muted: #9ca3af;
-  --color-accent: #9468ce; 
-  --color-accent-hover: #823bdf;
+  --color-accent: #a985dc;
+  --color-accent-hover: #b898e6;
+  --color-accent-solid: #7c4dbd;
   --color-border: #2a2a2a;
 }
 
@@ -153,7 +155,8 @@ a:hover {
   color: var(--color-accent-hover);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -1352,7 +1355,7 @@ html[data-theme="dark"] .company-logo:hover {
 }
 
 .social-link--support:hover {
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   color: #fff;
 }
 
@@ -1450,7 +1453,7 @@ html[data-theme="dark"] .company-logo:hover {
   padding: 0.7rem 1.4rem;
   border: none;
   border-radius: 8px;
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   color: #fff;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -1650,7 +1653,7 @@ html[data-theme="dark"] .qa-fab:hover {
 
 .qa-msg--user {
   align-self: flex-end;
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   color: #fff;
 }
 
@@ -1676,8 +1679,8 @@ html[data-theme="dark"] .qa-fab:hover {
 }
 
 .qa-chip:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
+  border-color: var(--color-accent-solid);
+  background: var(--color-accent-solid);
   color: #fff;
 }
 

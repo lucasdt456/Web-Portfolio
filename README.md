@@ -28,6 +28,7 @@ A clean, minimal personal portfolio built with vanilla HTML, CSS, and JavaScript
 ├── css/
 │   └── styles.css
 ├── js/
+│   ├── certifications.js
 │   ├── i18n.js
 │   └── main.js
 ├── data/
