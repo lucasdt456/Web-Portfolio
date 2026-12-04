@@ -12,7 +12,7 @@ window.PORTFOLIO_I18N = {
 
     'hero.greeting': 'Hello, My name is',
     'hero.greetingVisitor': 'Hello {name}, my name is',
-    'hero.subtitle': "I'm an Artificial Intelligence student at the Polytechnic University of Valencia. I'm passionate about programming, computer science and AI. I never stop learning.",
+    'hero.subtitle': "I'm an Artificial Intelligence student at the Polytechnic University of Valencia. I'm passionate about programming, computer science and artificial intelligence. I love learning new things, exploring technologies and continuing to develop my skills and knowledge.",
     'hero.resume': 'Resume',
     'hero.resumeHref': 'docs/CV_EN.pdf',
     'hero.email': 'Email',
@@ -121,7 +121,7 @@ window.PORTFOLIO_I18N = {
 
     'hero.greeting': 'Hola, me llamo',
     'hero.greetingVisitor': 'Hola {name}, me llamo',
-    'hero.subtitle': 'Soy estudiante de Inteligencia Artificial de la Universitat Politècnica de València. Me apasiona la programación, la informática y la IA. Nunca dejo de aprender.',
+    'hero.subtitle': 'Soy estudiante de Inteligencia Artificial en la Universitat Politècnica de València. Me apasiona la programación, la informática y la inteligencia artificial. Me encanta aprender nuevas cosas, explorar tecnologías y seguir desarrollando mis habilidades y conocimientos.',
     'hero.resume': 'Currículum',
     'hero.resumeHref': 'docs/CV_ES.pdf',
     'hero.email': 'Correo',
