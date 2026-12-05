@@ -91,5 +91,14 @@ window.PORTFOLIO_CERTIFICATIONS = [
     titleKey: 'cert.10.title',
     title: 'Legacy Responsive Web Design V8',
     issuer: 'freeCodeCamp · 2026'
+  },
+  {
+    id: 11,
+    url: 'https://courses.edx.org/certificates/17bb7fc274884ad8a6cf7a12765104d7',
+    image: 'images/certifications/cert-11.webp',
+    alt: 'Python Programming: Data Visualization — UPValenciaX · edX (2026)',
+    titleKey: 'cert.11.title',
+    title: 'Python Programming: Data Visualization',
+    issuer: 'UPValenciaX (edX) · 2026'
   }
 ];

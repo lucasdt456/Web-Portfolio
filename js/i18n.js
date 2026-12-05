@@ -67,6 +67,7 @@ window.PORTFOLIO_I18N = {
     'cert.8.title': 'Python Toolbox',
     'cert.9.title': 'JavaScript Certification',
     'cert.10.title': 'Legacy Responsive Web Design V8',
+    'cert.11.title': 'Python Programming: Data Visualization',
     'cert.cta': 'Show credential',
 
     'section.connect': 'Find Me Online',
@@ -176,6 +177,7 @@ window.PORTFOLIO_I18N = {
     'cert.8.title': 'Caja de Herramientas de Python',
     'cert.9.title': 'Certificación de JavaScript',
     'cert.10.title': 'Diseño Web Adaptativo (Legacy V8)',
+    'cert.11.title': 'Programación en Python: Visualización de Datos',
     'cert.cta': 'Ver credencial',
 
     'section.connect': 'Encuéntrame online',
