@@ -216,6 +216,7 @@ button:focus-visible {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .nav__list a:hover {
@@ -475,6 +476,12 @@ main {
   margin: 0 0 var(--space-xl);
 }
 
+@media (min-width: 769px) {
+  .hero__subtitle {
+    min-height: calc(1.7em * 5);
+  }
+}
+
 .hero__actions {
   display: flex;
   gap: var(--space-md);
@@ -484,6 +491,7 @@ main {
 
 .hero__cta {
   display: inline-block;
+  min-width: 140px;
   padding: var(--space-md) var(--space-xl);
   font-weight: 600;
   font-size: 0.9375rem;
@@ -1209,6 +1217,7 @@ html[data-theme="dark"] .company-logo:hover {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
+  min-height: calc(1.35em * 2);
   color: var(--color-text);
 }
 
@@ -1946,6 +1955,8 @@ html[data-theme="dark"] .qa-fab:hover {
 
 .projects-filter {
   appearance: none;
+  min-width: 84px;
+  text-align: center;
   background: var(--color-surface);
   color: var(--color-text-muted);
   border: 1px solid var(--color-border);
